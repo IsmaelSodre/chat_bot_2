@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChatBot Agent System</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+  <div class="chat-container">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" role="navigation" aria-label="Menu de conversas">
+      <div class="sidebar-top">
+        <button id="sidebarToggleBtn"
+                class="btn-hamburger"
+                aria-label="Alternar menu de conversas"
+                aria-controls="sidebar"
+                aria-expanded="true">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <button id="newChatBtn"
+                class="btn-new-chat primary"
+                aria-label="Nova conversa">
+          <span class="plus-icon" aria-hidden="true">+</span>
+          <span class="btn-text">Nova Conversa</span>
+        </button>
+      </div>
+
+      <div id="conversationList" class="conversation-list">
+        <!-- Itens de conversa via JS -->
+      </div>
+
+      <div class="sidebar-footer">
+        <div>ChatBot Agent System</div>
+        <div class="version">v2.0.0</div>
+      </div>
+    </aside>
+
+    <!-- Painel principal -->
+    <main class="chat-panel">
+      <!-- Header do Chat -->
+      <header class="chat-header">
+        <div>
+          <h1 id="chatTitle">Chatbot IA</h1>
+          <div class="subtitle">Microsoft Agent Framework + Gemini</div>
+        </div>
+      </header>
+
+      <div id="messagesContainer" class="messages-container">
+        <div class="welcome-message">
+          <h2>Olá! 👋</h2>
+          <p>Sou seu assistente de IA usando <strong>Microsoft Agent Framework</strong></p>
+          <p class="info">Como posso ajudar você hoje?</p>
+        </div>
+      </div>
+
+      <div class="input-container">
+        <textarea id="messageInput" placeholder="Digite sua mensagem aqui..." rows="1" maxlength="2000"></textarea>
+        <button id="sendBtn" class="btn-send">
+          <span class="btn-text">Enviar</span>
+          <svg class="send-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loadingOverlay" class="loading-overlay" style="display:none;">
+    <div class="spinner"></div>
+    <p>Processando com Agent Framework...</p>
+  </div>
+
+  <!-- Modal de Confirmação -->
+  <div id="confirmDeleteModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">Confirmar exclusão</h2>
+      <p>Tem certeza que deseja excluir esta conversa? Esta ação não pode ser desfeita.</p>
+      <div class="modal-actions">
+        <button id="cancelDeleteBtn" class="btn secondary">Cancelar</button>
+        <button id="confirmDeleteBtn" class="btn danger">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
